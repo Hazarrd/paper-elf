@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How Paper Elf works</title>
+  <link rel="icon" href="/assets/logo.webp" />
+  <link rel="stylesheet" href="/styles.css?v=__V__" />
+  <link rel="stylesheet" href="/how.css?v=__V__" />
+</head>
+<body>
+  <div class="stage">
+    <div class="how app-frame">
+      <img src="/assets/holly.webp" class="l-holly h1" alt="" /><img src="/assets/holly.webp" class="l-holly h2" alt="" />
+      <img src="/assets/holly.webp" class="l-holly h3" alt="" /><img src="/assets/holly.webp" class="l-holly h4" alt="" />
+      <a class="brand how-brand" href="/"><img src="/assets/logo.webp" alt="" class="brand-logo" /><span class="brand-text"><span class="brand-name">Paper Elf</span><span class="brand-sub">Your personal paper agent</span></span></a>
+      <header class="how-title"><h1><i class="star"></i>How Paper Elf works<i class="star"></i></h1><span class="pill pill-sand">Architecture &amp; security • one private computer per person</span></header>
+
+      <svg class="wires" viewBox="0 0 1440 800" aria-hidden="true">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9a7a52" /></marker></defs>
+        <path class="w" d="M238 318 C290 318 290 380 330 380" marker-end="url(#ah)" />
+        <path class="w" d="M242 432 C292 432 292 400 330 400" marker-end="url(#ah)" />
+        <path class="w" d="M242 492 C300 492 300 420 330 420" marker-end="url(#ah)" />
+        <path class="w" d="M242 552 C306 552 306 440 330 440" marker-end="url(#ah)" />
+        <path class="w dash" d="M552 420 L612 420" />
+        <path class="w dash" d="M628 420 C640 420 640 278 692 278" marker-end="url(#ah)" />
+        <path class="w dash" d="M628 420 C640 420 640 512 692 512" marker-end="url(#ah)" />
+        <path class="w dash g" d="M986 300 C1030 300 1030 352 1098 352" marker-end="url(#ah)" />
+        <path class="w dash g" d="M986 534 C1030 534 1030 470 1098 470" marker-end="url(#ah)" />
+      </svg>
+
+      <section class="youcol">
+        <img src="/assets/hero-elf.webp" class="you-art" alt="" />
+        <h3>You</h3>
+        <div class="input"><i data-icon="camera"></i>Drop or snap a paper</div>
+        <div class="input"><i data-icon="mail"></i>Forward an email</div>
+        <div class="input"><i data-icon="mic"></i>Ask by voice</div>
+      </section>
+
+      <section class="box front">
+        <div class="box-head stack"><b>Front door Sprite</b><span>public • <code>paperelf</code></span></div>
+        <ul>
+          <li><i data-icon="lock"></i>Landing + sign-in by email code</li>
+          <li><i data-icon="inbox"></i>Demo desk (rate-limited)</li>
+          <li><i data-icon="arrow-right"></i><span>Proxies you to <em>your</em> elf</span></li>
+        </ul>
+      </section>
+      <span class="tag grant">private network<br/>service grant</span>
+
+      <section class="box elfbox e1">
+        <div class="box-head"><b>Your elf Sprite</b><img src="/assets/elf.webp" alt="" /></div>
+        <span class="pill pill-gold mini">hardware-isolated • wakes on demand</span>
+        <div class="flow"><span>Read</span><i data-icon="arrow-right"></i><span>Policy <small>4 safe actions</small></span><i data-icon="arrow-right"></i><span>File &amp; remind</span></div>
+        <div class="sleep"><i data-icon="calendar"></i>7am brief • 15-min mail check • own memory &amp; inbox</div>
+      </section>
+      <section class="box elfbox e2">
+        <div class="box-head"><b>Their elf Sprite</b><img src="/assets/elf.webp" alt="" /></div>
+        <span class="pill pill-gold mini">hardware-isolated • wakes on demand</span>
+        <div class="flow"><span>Read</span><i data-icon="arrow-right"></i><span>Policy <small>4 safe actions</small></span><i data-icon="arrow-right"></i><span>File &amp; remind</span></div>
+        <div class="sleep"><i data-icon="calendar"></i>7am brief • 15-min mail check • own memory &amp; inbox</div>
+      </section>
+      <span class="tag call c1">gateway call<br/>no key attached</span>
+      <span class="tag call c2">gateway call<br/>no key attached</span>
+
+      <section class="gateway">
+        <h3>Sprites gateway</h3>
+        <p>keys live here, never on a Sprite</p>
+        <div class="tiles">
+          <div><i data-icon="sparkles"></i>Claude<small>reads</small></div>
+          <div><i data-icon="sparkle"></i>Gemini<small>backup</small></div>
+          <div><i data-icon="archive"></i>Box<small>files</small></div>
+          <div><i data-icon="brain-circuit"></i>Pinecone<small>memory</small></div>
+          <div><i data-icon="waves"></i>Deepgram<small>voice</small></div>
+          <div><i data-icon="mail"></i>AgentMail<small>email</small></div>
+        </div>
+      </section>
+
+      <footer class="ribbon">
+        <div><b>1</b><span><strong>Untrusted-data reading</strong>Model + scanner flag text aimed at an AI</span></div>
+        <div><b>2</b><span><strong>Deterministic action policy</strong>Only 4 actions; everything else refused</span></div>
+        <div><b>3</b><span><strong>Zero keys on the machine</strong>Nothing to steal, and it scans itself</span></div>
+      </footer>
+    </div>
+  </div>
+  <script type="module">
+    import { ICONS } from './icons.js?v=__V__';
+    if (new URLSearchParams(location.search).has('still')) document.documentElement.classList.add('still');
+    for (const el of document.querySelectorAll('i[data-icon]')) el.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${ICONS[el.dataset.icon] || ''}</svg>`;
+    const fit = () => document.documentElement.style.setProperty('--z', Math.max(0.5, Math.min((innerWidth - 160 * (innerWidth / 1600)) / 1440, (innerHeight - 100 * (innerHeight / 900)) / 800, 1.6)).toFixed(4));
+    addEventListener('resize', fit); fit();
+  </script>
+</body>
+</html>

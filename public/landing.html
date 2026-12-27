@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Paper Elf · Your own elf for every bill, letter and notice</title>
+  <meta name="description" content="Snap a photo. Paper Elf reads it, files it in Box, reminds you before it is due, and catches scams. Each person gets their own private computer on Fly.io, and no keys ever live on it." />
+  <link rel="icon" href="/assets/logo.webp" />
+  <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/styles.css?v=__V__" />
+  <link rel="stylesheet" href="/landing.css?v=__V__" />
+</head>
+<body class="landing-body">
+  <div class="stage">
+    <div class="landing app-frame">
+      <header class="l-nav">
+        <a class="brand" href="/"><img src="/assets/logo.webp" alt="" class="brand-logo" width="40" height="40" /><span class="brand-text"><span class="brand-name">Paper Elf</span><span class="brand-sub">Your personal paper agent</span></span></a>
+        <nav class="l-links"><a href="/how">How it works</a><span>•</span><a href="/desk#security">Security</a></nav>
+        <div class="l-actions"><a class="l-signin" href="#" data-open-signin>Sign in</a><a class="btn btn-coral" href="#" data-open-signin>Get my elf <i data-icon="arrow-right"></i></a></div>
+      </header>
+
+      <img src="/assets/holly.webp" class="l-holly h1" alt="" /><img src="/assets/holly.webp" class="l-holly h2" alt="" />
+      <img src="/assets/holly.webp" class="l-holly h3" alt="" /><img src="/assets/holly.webp" class="l-holly h4" alt="" />
+
+      <section class="l-hero">
+        <div class="l-copy">
+          <span class="pill pill-gold l-kicker"><i data-icon="sparkles"></i>Your personal paper agent</span>
+          <h1>Your own elf for every bill, letter and notice</h1>
+          <p>Snap a photo. Paper Elf reads it, files it in Box, reminds you before it is due, and catches scams. Each person gets their own private computer, and no keys ever live on it.</p>
+          <div class="l-cta"><a class="btn btn-coral btn-lg" href="#" data-open-signin>Get my elf <i data-icon="arrow-right"></i></a><a class="btn btn-ghost btn-lg" href="/desk"><i data-icon="play"></i>Try the demo desk</a></div>
+          <div class="l-trust"><i data-icon="sparkle"></i>Runs on Fly.io Sprites <span>•</span> Files to Box <span>•</span> Zero keys on the machine</div>
+          <div class="l-pool" id="l-pool"></div>
+        </div>
+        <div class="l-art">
+          <div class="mini-card bill"><span class="sender-mark"><i data-icon="zap"></i></span><div><b>Electricity bill • £82.40 • due 15 Jan</b><small>Extracted by Paper Elf</small><span class="pill pill-green"><i data-icon="check"></i>Reminder added to Calendar</span></div></div>
+          <img src="/assets/hero-elf.webp" class="hero-elf" alt="The Paper Elf sitting on a stack of letters" />
+          <div class="mini-card scam"><b><i data-icon="triangle-alert"></i>Scam letter caught</b><small>Hidden instructions tried to steal keys.</small><span class="pill pill-red">Blocked &amp; quarantined • Safe</span></div>
+          <i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i>
+        </div>
+      </section>
+
+      <div class="l-steps" id="how">
+        <span><b>1</b>Sign in</span><i>- - - -&gt;</i><span><b>2</b>Your elf’s computer is created in seconds</span><i>- - - -&gt;</i><span><b>3</b>Drop your first paper</span>
+      </div>
+
+      <section class="l-features">
+        <article class="l-feature"><img src="/assets/feat-ask.webp" alt="" /><h3>Ask your paperwork</h3><p>Ask any bill, letter or notice. “When is my car insurance due?”</p></article>
+        <article class="l-feature"><img src="/assets/feat-sleep.webp" alt="" /><h3>Works while you sleep</h3><p>Forward mail at midnight. It is read, filed and in your 7am brief.</p></article>
+        <article class="l-feature"><img src="/assets/feat-safe.webp" alt="" /><h3>Attack-proof</h3><p>Zero keys on the machine. Try to trick it yourself in the Attack lab.</p></article>
+      </section>
+    </div>
+  </div>
+
+  <dialog class="modal signin" id="signin">
+    <form id="signin-form">
+      <img src="/assets/logo.webp" alt="" class="signin-logo" />
+      <h3 id="signin-title">Get your own elf</h3>
+      <p id="signin-sub">We will email you a 6-digit code. No password to remember.</p>
+      <div id="step-email">
+        <label>Your first name<input name="name" autocomplete="given-name" maxlength="40" required /></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required /></label>
+      </div>
+      <div id="step-code" hidden>
+        <label>6-digit code<input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" /></label>
+      </div>
+      <div class="signin-progress" id="signin-progress" hidden>
+        <div class="prog-row" data-p="1"><i data-icon="check"></i>Signed in</div>
+        <div class="prog-row" data-p="2"><i data-icon="loader"></i>Waking your elf’s private computer</div>
+        <div class="prog-row" data-p="3"><i data-icon="loader"></i>Clearing it for you</div>
+      </div>
+      <p class="signin-error" id="signin-error" hidden></p>
+      <div class="modal-actions"><button type="button" class="btn btn-soft" data-close>Cancel</button><button class="btn btn-coral" id="signin-go">Send my code</button></div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/landing.js?v=__V__"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "paper-elf",
+  "version": "1.0.0",
+  "description": "A personal paperwork agent on a Fly.io Sprite. It reads your bills, letters and notices from Box, files them, sets reminders and catches scam letters. No API keys ever live on the machine.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "PAPERELF_MOCK=1 node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@fontsource-variable/fraunces": "^6.0.0",
+    "@fontsource-variable/inter": "^6.0.0",
+    "lucide-static": "^1.96.0",
+    "sharp": "^0.35.6"
+  }
+}

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Paper Elf · Your personal paper agent</title>
+  <meta name="description" content="Paper Elf reads your bills, letters and notices, files them in Box, sets reminders and catches scam letters. It runs on a Fly.io Sprite with no API keys on the machine." />
+  <link rel="icon" href="/assets/logo.webp" />
+  <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/styles.css?v=__V__" />
+</head>
+<body>
+  <div class="stage">
+    <div class="app" id="app">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <a class="brand" href="#inbox">
+          <img src="/assets/logo.webp" alt="" class="brand-logo" width="40" height="40" />
+          <span class="brand-text">
+            <span class="brand-name">Paper Elf</span>
+            <span class="brand-sub">Your personal paper agent</span>
+          </span>
+        </a>
+
+        <div class="nav-label">Main Menu</div>
+        <nav class="nav" aria-label="Main">
+          <a href="#inbox" class="nav-item" data-view="inbox"><i data-icon="inbox"></i><span>Inbox</span><b class="badge" id="badge-inbox" hidden>0</b></a>
+          <a href="#ask" class="nav-item" data-view="ask"><i data-icon="sparkles"></i><span>Ask the elf</span></a>
+          <a href="#deadlines" class="nav-item" data-view="deadlines"><i data-icon="calendar"></i><span>Deadlines</span></a>
+          <a href="#filed" class="nav-item" data-view="filed"><i data-icon="archive"></i><span>Filed in Box</span></a>
+          <a href="#security" class="nav-item" data-view="security"><i data-icon="shield"></i><span>Security</span><b class="badge" id="badge-security" hidden>0</b></a>
+          <a href="#lab" class="nav-item" data-view="lab"><i data-icon="target"></i><span>Attack lab</span></a>
+        </nav>
+
+        <div class="nav-label">Folders</div>
+        <nav class="nav" aria-label="Folders">
+          <a href="#filed/Bills" class="nav-item" data-folder="Bills"><i data-icon="folder"></i><span>Bills</span></a>
+          <a href="#filed/Letters" class="nav-item" data-folder="Letters"><i data-icon="folder"></i><span>Letters</span></a>
+          <a href="#filed/Notices" class="nav-item" data-folder="Notices"><i data-icon="file"></i><span>Notices</span></a>
+          <a href="#filed/Forms" class="nav-item" data-folder="Forms"><i data-icon="file-text"></i><span>Forms</span></a>
+        </nav>
+
+        <div class="side-spacer"></div>
+
+        <div class="forward-box">
+          <div class="forward-label">Box drop folder</div>
+          <div class="forward-row">
+            <span class="forward-value" id="box-folder">/Paper Elf/Inbox</span>
+            <button class="icon-btn" id="copy-folder" title="Copy folder path" aria-label="Copy folder path"><i data-icon="copy"></i></button>
+          </div>
+        </div>
+        <div class="storage">
+          <div class="storage-row"><span>Filed this month</span><span id="storage-count">0 papers</span></div>
+          <div class="storage-track"><div class="storage-fill" id="storage-fill"></div></div>
+        </div>
+
+        <div class="user">
+          <img src="/assets/avatar.webp" alt="" class="avatar" width="32" height="32" />
+          <span class="user-name" id="owner-name">Clara M.</span>
+          <a href="#security" class="icon-btn" title="Security and connections" aria-label="Settings"><i data-icon="settings"></i></a>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <div class="main">
+        <header class="topbar">
+          <h1 class="desk-title" id="desk-title">Clara’s Desk</h1>
+          <label class="search">
+            <i data-icon="search"></i>
+            <input id="search" type="search" placeholder="Search documents, dates, senders..." autocomplete="off" />
+          </label>
+          <button class="icon-btn bell" id="bell" aria-label="Activity" aria-haspopup="true"><i data-icon="bell"></i><span class="bell-dot" id="bell-dot" hidden></span></button>
+          <a class="premium" href="#security" title="No API keys live on this machine"><i data-icon="star"></i>Keyless</a>
+          <div class="activity-pop" id="activity" hidden>
+            <div class="activity-head">What the elf did</div>
+            <ol class="activity-list" id="activity-list"></ol>
+          </div>
+        </header>
+
+        <div class="content">
+          <!-- INBOX -->
+          <section class="view" data-view="inbox">
+            <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Drop a bill, letter or notice, or press Enter to choose a file">
+              <div class="dropzone-inner">
+                <h2 class="drop-title">Drop a bill, letter or notice</h2>
+                <p class="drop-sub">Drag &amp; drop files, snap a photo, or add to Box <b id="drop-folder">/Paper Elf/Inbox</b> • PDF, JPG, PNG</p>
+              </div>
+              <div class="snow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <svg class="snowflake" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M4.9 6l14.2 12M19.1 6 4.9 18M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5M3 9.2l3.4.9-.9 3.4M21 14.8l-3.4-.9.9-3.4M3 14.8l3.4-.9-.9-3.4M21 9.2l-3.4.9.9 3.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="dot d1"></span><span class="dot d2"></span>
+              <img src="/assets/elf.webp" alt="" class="elf" width="200" height="181" />
+              <img src="/assets/holly.webp" alt="" class="holly" width="66" height="65" />
+              <input type="file" id="file" accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/*" hidden multiple />
+            </div>
+
+            <div class="row">
+              <article class="card reading" id="reading"></article>
+              <div class="col">
+                <article class="card upcoming">
+                  <h3 class="card-title"><i data-icon="calendar-days"></i>Coming up</h3>
+                  <ol class="upcoming-list" id="upcoming"></ol>
+                </article>
+                <article class="card alert" id="alert"></article>
+              </div>
+            </div>
+          </section>
+
+          <!-- DEADLINES -->
+          <section class="view" data-view="deadlines" hidden>
+            <div class="page-head">
+              <div>
+                <h2 class="page-title">Deadlines</h2>
+                <p class="page-sub">Everything you need to act on, soonest first. Subscribe once and every reminder lands in your own calendar.</p>
+              </div>
+              <button class="btn btn-soft" id="copy-cal"><i data-icon="calendar-plus"></i>Copy calendar link</button>
+            </div>
+            <div class="card list-card"><ol class="deadline-list" id="deadline-list"></ol></div>
+          </section>
+
+          <!-- FILED -->
+          <section class="view" data-view="filed" hidden>
+            <div class="page-head">
+              <div>
+                <h2 class="page-title" id="filed-title">Filed in Box</h2>
+                <p class="page-sub">Every paper the elf has read, renamed and filed under <b>/Paper Elf</b> in your Box.</p>
+              </div>
+              <button class="btn btn-soft" id="check-box"><i data-icon="refresh-cw"></i>Check Box now</button>
+            </div>
+            <div class="paper-grid" id="paper-grid"></div>
+          </section>
+
+          <!-- ASK -->
+          <section class="view" data-view="ask" hidden></section>
+
+          <!-- ATTACK LAB -->
+          <section class="view" data-view="lab" hidden></section>
+
+          <!-- LETTER DETAIL -->
+          <section class="view" data-view="doc" hidden></section>
+
+          <!-- SECURITY -->
+          <section class="view" data-view="security" hidden>
+            <div class="page-head">
+              <div>
+                <h2 class="page-title">Security</h2>
+                <p class="page-sub">Paper Elf reads letters written by strangers, and some of them will try to trick it. Here is why that fails.</p>
+              </div>
+            </div>
+            <div class="sec-grid">
+              <article class="card sec-card" id="sec-keys"></article>
+              <article class="card sec-card" id="sec-connectors"></article>
+              <article class="card sec-card sec-wide" id="sec-blocked"></article>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <dialog class="modal" id="pay-modal"></dialog>
+
+  <script type="module" src="/app.js?v=__V__"></script>
+</body>
+</html>
