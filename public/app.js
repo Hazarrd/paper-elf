@@ -435,8 +435,10 @@ if (new URLSearchParams(location.search).has('still')) document.documentElement.
 
 // Keep the reference composition: 1440x800 with an 80/50 margin at 1600x900, scaled to fit.
 function fit() {
-  const z = Math.min((innerWidth - 160 * (innerWidth / 1600)) / 1440, (innerHeight - 100 * (innerHeight / 900)) / 800, 1.6);
-  document.documentElement.style.setProperty('--z', Math.max(0.5, z).toFixed(4));
+  // Full window: scale the 1440x800 composition to fit, then stretch the canvas to the window's shape.
+  const z = Math.max(0.5, Math.min(innerWidth / 1440, innerHeight / 800, 1.6));
+  const s = document.documentElement.style;
+  s.setProperty('--z', z.toFixed(4)); s.setProperty('--vw', `${(innerWidth / z).toFixed(1)}px`); s.setProperty('--vh', `${(innerHeight / z).toFixed(1)}px`);
 }
 addEventListener('resize', fit);
 fit();

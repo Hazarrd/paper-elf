@@ -86,7 +86,7 @@
     import { ICONS } from './icons.js?v=__V__';
     if (new URLSearchParams(location.search).has('still')) document.documentElement.classList.add('still');
     for (const el of document.querySelectorAll('i[data-icon]')) el.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${ICONS[el.dataset.icon] || ''}</svg>`;
-    const fit = () => document.documentElement.style.setProperty('--z', Math.max(0.5, Math.min((innerWidth - 160 * (innerWidth / 1600)) / 1440, (innerHeight - 100 * (innerHeight / 900)) / 800, 1.6)).toFixed(4));
+    const fit = () => { const z = Math.max(0.5, Math.min(innerWidth / 1440, innerHeight / 800, 1.6)); const s = document.documentElement.style; s.setProperty('--z', z.toFixed(4)); s.setProperty('--vw', `${(innerWidth / z).toFixed(1)}px`); s.setProperty('--vh', `${(innerHeight / z).toFixed(1)}px`); };
     addEventListener('resize', fit); fit();
   </script>
 </body>
