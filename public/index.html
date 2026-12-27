@@ -85,6 +85,7 @@
               <div class="dropzone-inner">
                 <h2 class="drop-title">Drop a bill, letter or notice</h2>
                 <p class="drop-sub">Drag &amp; drop files, snap a photo, or add to Box <b id="drop-folder">/Paper Elf/Inbox</b> • PDF, JPG, PNG</p>
+                <button type="button" class="snap-btn" id="snap" aria-label="Snap a bill with your camera"><i data-icon="camera"></i>Snap a bill</button>
               </div>
               <div class="snow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
               <svg class="snowflake" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M4.9 6l14.2 12M19.1 6 4.9 18M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5M3 9.2l3.4.9-.9 3.4M21 14.8l-3.4-.9.9-3.4M3 14.8l3.4-.9-.9-3.4M21 9.2l-3.4.9.9 3.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -92,6 +93,7 @@
               <img src="/assets/elf.webp" alt="" class="elf" width="200" height="181" />
               <img src="/assets/holly.webp" alt="" class="holly" width="66" height="65" />
               <input type="file" id="file" accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/*" hidden multiple />
+              <input type="file" id="cam" accept="image/*" capture="environment" hidden />
             </div>
 
             <div class="row">

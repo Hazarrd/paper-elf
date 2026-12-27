@@ -350,9 +350,13 @@ async function upload(files) {
 // ---------- Wire up ----------
 function wire() {
   const dz = $('#dropzone'); const input = $('#file');
-  dz.addEventListener('click', () => input.click());
+  dz.addEventListener('click', (e) => { if (e.target.closest('#cam, #file, #snap')) return; input.click(); });
   dz.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); } });
   input.addEventListener('change', () => { upload([...input.files]); input.value = ''; });
+  // Phones: "Snap a bill" opens the back camera directly (laptops keep upload only).
+  const cam = $('#cam');
+  $('#snap').addEventListener('click', (e) => { e.stopPropagation(); cam.click(); });
+  cam.addEventListener('change', () => { upload([...cam.files].map((f) => new File([f], f.name && f.name !== 'image.jpg' ? f.name : `photo-${Date.now()}.jpg`, { type: f.type }))); cam.value = ''; });
   for (const ev of ['dragenter', 'dragover']) dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add('drag'); });
   for (const ev of ['dragleave', 'drop']) dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove('drag'); });
   dz.addEventListener('drop', (e) => upload([...e.dataTransfer.files]));
