@@ -14,7 +14,7 @@ Every person gets **their own hardware-isolated computer** (a Fly.io Sprite), an
 Built for **Fly.io Hack-mas 2026**.
 
 **Try it live:** https://paperelf-camlu.sprites.app (sign in with your email to get your own elf, or use the demo desk)  
-**Watch the demo (1:37):** [docs/demo.mp4](docs/demo.mp4)  
+**Watch the demo (1:52):** [docs/demo.mp4](docs/demo.mp4)  
 **How it works:** https://paperelf-camlu.sprites.app/how
 
 ![The Paper Elf desk](docs/desk.png)
